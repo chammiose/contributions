@@ -6,7 +6,8 @@
   "hide_repos": [
     "skills-introduction-to-github",
     "introduction-to-github",
-    "buggypool"
+    "buggypool",
+    "contributions"
   ],
   "quiet_days": 14,
   "set_by_hand": {},
