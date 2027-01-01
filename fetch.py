@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read public GitHub data with `gh` and write data.js for the website. Stops if anything private appears.
-On my own computer it also writes mine.js, which adds my to-do list. mine.js is never published."""
+On my own computer it writes mine.js instead, which adds my to-do list and is never published."""
 import copy, json, os, re, subprocess, sys, time, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -245,6 +245,6 @@ for p in public["prs"]:
     if p["state"] == "open" and p["group"] == "oss":
         p.pop("why", None)
         if p["turn"] != "me": p["turn"] = "them"  # visitors see only "being fixed" or "with reviewers"
-save("data.js", public)
-if not os.environ.get("GITHUB_ACTIONS"): save("mine.js", data)
+if os.environ.get("GITHUB_ACTIONS"): save("data.js", public)  # the website
+else: save("mine.js", data)  # this computer
 print(len(prs), "pull requests,", len(repos), "repos")
