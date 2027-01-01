@@ -1,0 +1,14 @@
+# Only the files listed here are published.
+/*
+!/.gitignore
+!/.github
+!/README.md
+!/index.html
+!/style.css
+!/app.js
+!/data.js
+!/fetch.py
+!/settings.json
+!/fonts
+!/icon.svg
+!/share.png

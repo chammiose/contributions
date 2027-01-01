@@ -1,0 +1,74 @@
+{
+  "me": "chammiose",
+  "team_owners": [
+    "aaryan1107"
+  ],
+  "hide_repos": [
+    "skills-introduction-to-github",
+    "introduction-to-github",
+    "buggypool"
+  ],
+  "quiet_days": 14,
+  "set_by_hand": {},
+  "names": {
+    "tensorflow/tensorflow": "TensorFlow",
+    "pvlib/pvlib-python": "pvlib",
+    "scikit-hep/uproot": "uproot",
+    "py-pdf/fpdf2": "fpdf2"
+  },
+  "summaries": {
+    "tensorflow/tensorflow#124248": "Asking for an oversized shuffle buffer no longer crashes Python.",
+    "tensorflow/tensorflow#125351": "Windows users are told when two TensorFlow installs clash.",
+    "pvlib/pvlib-python#2981": "Solar models with no DC voltage now explain the problem.",
+    "scikit-hep/uproot#1874": "ROOT files can be read by key even when the key has a slash in it.",
+    "py-pdf/fpdf2#2292": "Template fields can be read back in any letter case."
+  },
+  "closed_because": {
+    "langchain-ai/langchain#39069": "Closed automatically: I wasn't assigned to the issue",
+    "modelcontextprotocol/python-sdk#3163": "I closed it",
+    "modelcontextprotocol/python-sdk#3182": "That version only takes critical fixes now",
+    "tensorflow/tensorflow#124245": "Went stale before I finished the changes asked for",
+    "scikit-learn/scikit-learn#34602": "Someone had already opened a fix",
+    "tensorflow/tensorflow#124552": "Someone had already opened a better fix",
+    "scikit-learn/scikit-learn#34644": "I closed it to work on another fix first",
+    "scikit-learn/scikit-learn#34650": "Someone had already opened a fix",
+    "pysal/libpysal#967": "The code is being retired",
+    "pvlib/pvlib-python#2985": "The maintainer turned it down",
+    "fau-advanced-separations/CADET-Process#509": "The code was removed in the next version",
+    "sktime/sktime#12558": "Not a bug, the behaviour was intended"
+  },
+  "repo_notes": {
+    "noema": "Desktop workspace that turns notes into cited answers",
+    "jcode-fusion": "Coding agent in Rust, built on jcode",
+    "gemma-jailbreak-redteam": "Attacks on Gemma 3, and a defence that works",
+    "murmur": "Private voice dictation and meeting notes for Mac"
+  },
+  "private_repos": [],
+  "stories": {
+    "tensorflow/tensorflow#124248": {
+      "problem": "Shuffling data with a huge buffer size crashed the whole Python process, with no error to catch.",
+      "change": "TensorFlow now checks the size first and raises a normal error.",
+      "review": "dmiltr3 pointed out that NumPy numbers could slip past the check. I covered those too and added tests."
+    },
+    "tensorflow/tensorflow#125351": {
+      "problem": "Two TensorFlow packages at different versions overwrite each other's files. Windows then failed with an error that didn't say why.",
+      "change": "TensorFlow now spots the clash on import and names the packages and versions.",
+      "review": "It was approved, then Google's internal tests blocked it. I reworked it, they passed, and it was merged."
+    },
+    "pvlib/pvlib-python#2981": {
+      "problem": "Some inverter models need a DC voltage. Without one, pvlib stopped with KeyError: 'p_mp', which explained nothing.",
+      "change": "pvlib now checks for the voltage first and says what is missing.",
+      "review": "cwhanse approved it. The issue had been open for three years."
+    },
+    "scikit-hep/uproot#1874": {
+      "problem": "A ROOT file can hold a key named a/b/c. uproot listed that key but couldn't open it.",
+      "change": "uproot now looks for a key with that exact name before it treats the slashes as folders.",
+      "review": "ariostas found two edge cases. I fixed both and added a test for each."
+    },
+    "py-pdf/fpdf2#2292": {
+      "problem": "A template field named Title could be filled in, but reading it back failed.",
+      "change": "Reading a field now ignores letter case, the same as writing one.",
+      "review": "andersonhc approved it."
+    }
+  }
+}

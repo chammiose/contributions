@@ -1,0 +1,37 @@
+name: Update the site
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day, about 06:47 in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the latest public GitHub data
+        run: python3 fetch.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save it, which also keeps the daily run switched on
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          git diff --cached --quiet || { git commit -m "Update data" && git push; }
+      - name: Collect the site files
+        run: mkdir _site && cp -r index.html style.css app.js data.js icon.svg share.png fonts _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

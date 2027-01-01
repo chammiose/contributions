@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe9d4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1a22" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chammiose.github.io/contributions/">
+<meta property="og:title" content="Tirth's open-source work">
+<meta property="og:description" content="Fixes merged into TensorFlow, pvlib, uproot and fpdf2, and the ones still in review.">
+<meta property="og:image" content="https://chammiose.github.io/contributions/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tirth's open-source work</title>
+<meta name="description" content="Pull requests Tirth has merged into open-source projects, and the ones still open.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="merged">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <button class="glass pill find" aria-label="Search all pull requests"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6"/></svg><span>Search</span></button>
+  <span class="name">Tirth</span>
+  <a class="glass pill" href="https://github.com/chammiose">GitHub</a>
+</header>
+<main>
+  <section class="view" id="merged">
+    <h1>Merged into open source</h1>
+    <div class="deck" tabindex="0" aria-label="Merged fixes, scroll sideways"></div>
+    <div class="steps"><button class="glass round" data-step="-1" aria-label="Previous fix"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button class="glass pill copy-list">Copy as text</button><button class="glass round" data-step="1" aria-label="Next fix"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
+  </section>
+  <section class="view" id="open" hidden>
+    <h1>Still in review</h1>
+    <div class="groups"></div>
+  </section>
+  <section class="view" id="dashboard" hidden>
+    <div class="board">
+      <article class="glass moves"><h2>Next moves</h2><ul></ul></article>
+      <article class="glass work"><h2>Open source</h2><div class="split"></div><h3>Lately <em class="fresh" hidden></em></h3><ul></ul></article>
+      <article class="glass soon"><h2>Coming up</h2><ol></ol></article>
+      <article class="glass main"></article>
+      <article class="glass more"><h2>Also building</h2><ul></ul></article>
+      <article class="glass private"><h2>Private projects</h2><ul></ul></article>
+      <p class="stamp"></p>
+    </div>
+  </section>
+  <section class="view" id="activity" hidden>
+    <div class="board">
+      <article class="glass year"><div class="head"><div><h2></h2><small>Private work included</small></div><span class="key" aria-hidden="true">Less<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</span></div><div class="months"><div class="squares"></div></div></article>
+      <article class="glass weeks"><div class="head"><h2></h2><div class="switch" role="group" aria-label="What to count"><button data-count="commits" aria-pressed="true">Commits</button><button data-count="prs" aria-pressed="false">Pull requests</button></div></div><div class="chart"></div><div class="legend"><span><i class="own"></i>My projects</span><span><i class="oss"></i>Open source</span><span><i class="team"></i>Team</span></div></article>
+      <article class="glass firsts"><h2>Firsts</h2><ol></ol></article>
+      <article class="glass projects"><h2></h2><div></div></article>
+    </div>
+  </section>
+</main>
+<div class="tip" role="status" hidden></div>
+<nav class="glass" aria-label="Views"><i></i><button data-go="merged" aria-pressed="true">Merged</button><button data-go="open" aria-pressed="false">Open</button><button data-go="dashboard" aria-pressed="false">Dashboard</button><button data-go="activity" aria-pressed="false">Activity</button></nav>
+<dialog class="glass" id="search" aria-label="Search"><div class="bar"><input type="search" placeholder="Project, title or number" aria-label="Search all pull requests" autocomplete="off" spellcheck="false"><button class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div><ul></ul></dialog>
+<dialog class="glass" id="story" aria-labelledby="story-title"><div class="bar"><span></span><button class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div><div class="tale"></div></dialog>
+<dialog class="glass" id="sheet" aria-labelledby="sheet-title"><div class="bar"><h2 id="sheet-title"></h2><button class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div><ul></ul></dialog>
+<noscript>This page needs JavaScript. The same work is listed at github.com/chammiose.</noscript>
+<script src="data.js"></script>
+<script>if (location.protocol === "file:") document.write('<script src="mine.js"><\/script>')</script>
+<script src="app.js"></script>
+</body>
+</html>
