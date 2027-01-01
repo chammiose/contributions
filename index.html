@@ -29,7 +29,7 @@
   <section class="view" id="merged">
     <h1>Merged into open source</h1>
     <div class="deck" tabindex="0" aria-label="Merged fixes, scroll sideways"></div>
-    <div class="steps"><button class="glass round" data-step="-1" aria-label="Previous fix"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button class="glass pill copy-list">Copy as text</button><button class="glass round" data-step="1" aria-label="Next fix"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
+    <div class="steps"><button class="glass round" data-step="-1" aria-label="Previous fix"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button class="glass pill copy-list">Copy as text</button><button class="glass pill print">Save as PDF</button><button class="glass round" data-step="1" aria-label="Next fix"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
   </section>
   <section class="view" id="open" hidden>
     <h1>Still in review</h1>
@@ -55,6 +55,7 @@
     </div>
   </section>
 </main>
+<section id="paper" aria-hidden="true"></section>
 <div class="tip" role="status" hidden></div>
 <nav class="glass" aria-label="Views"><i></i><button data-go="merged" aria-pressed="true">Merged</button><button data-go="open" aria-pressed="false">Open</button><button data-go="dashboard" aria-pressed="false">Dashboard</button><button data-go="activity" aria-pressed="false">Activity</button></nav>
 <dialog class="glass" id="search" aria-label="Search"><div class="bar"><input type="search" placeholder="Project, title or number" aria-label="Search all pull requests" autocomplete="off" spellcheck="false"><button class="round" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div><ul></ul></dialog>

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SET = {"nudge_days": {}, "dates": []} | json.loads((HERE / "settings.json").read_text())
+SET = {"nudge_days": {}, "dates": [], "leave_out": os.environ.get("LEAVE_OUT", "").split()} | json.loads((HERE / "settings.json").read_text())
 if (HERE / "mine.json").exists(): SET |= json.loads((HERE / "mine.json").read_text())  # my own reminders, never published
 ME, TEAM = SET["me"], {t.lower() for t in SET["team_owners"]}
 NOW = datetime.now(timezone.utc)
@@ -73,7 +73,7 @@ def public_commits():
             items = json.loads(result.stdout)
             for date, repo, private in items:
                 if private: sys.exit("STOP: a private repo is in the results")
-                if repo.split("/")[1] not in SET["hide_repos"]: days[date][group(repo)] += 1
+                if repo.split("/")[1] not in SET["hide_repos"] and repo not in SET["leave_out"]: days[date][group(repo)] += 1
             if len(items) < 100: break
     return days
 
@@ -191,6 +191,7 @@ prs, logos = [], {}
 for job in years:
     for p in job.result():
         r = p["repository"]; owner = r["owner"]["login"].lower()
+        if r["nameWithOwner"] in SET["leave_out"]: continue
         logos[r["owner"]["login"]] = r["owner"]["avatarUrl"]
         prs.append(dict(repo=r["nameWithOwner"], group="own" if owner == ME.lower() else "team" if owner in TEAM else "oss",
             n=p["number"], title=p["title"], url=p["url"], state=p["state"].lower(), opened=p["createdAt"], ended=p["mergedAt"] or p["closedAt"],
@@ -237,6 +238,22 @@ def save(name, content):
     (HERE / name).write_text("window.DATA = " + json.dumps(content, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c") + ";\n")
 
 
+def card():
+    """A small picture of the current numbers, for the README on my GitHub profile."""
+    oss = [p for p in prs if p["group"] == "oss"]
+    merged = sorted((p for p in oss if p["state"] == "merged"), key=lambda p: p["ended"])
+    names = list(dict.fromkeys(p.get("name") or p["repo"].split("/")[1] for p in merged))[:4]
+    waiting = sum(p["state"] == "open" for p in oss)
+    font = "font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif' fill='#33201c'"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="170" viewBox="0 0 480 170" role="img" aria-label="{len(merged)} fixes merged into open source, {waiting} in review">
+<defs><linearGradient id="g" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffeedd"/><stop offset=".5" stop-color="#ffc193"/><stop offset=".85" stop-color="#f29a89"/><stop offset="1" stop-color="#c9b1ac"/></linearGradient></defs>
+<rect width="480" height="170" rx="28" fill="url(#g)"/><rect x="14" y="14" width="452" height="142" rx="20" fill="#fff" fill-opacity=".42"/>
+<text x="36" y="68" {font} font-size="34" font-weight="700" letter-spacing="-1">{len(merged)} fixes merged</text>
+<text x="36" y="98" {font} font-size="17" font-weight="500">{", ".join(names)}</text>
+<text x="36" y="134" {font} font-size="15" font-weight="500" opacity=".75">{waiting} more in review</text></svg>
+"""
+
+
 public = copy.deepcopy(data)
 public["public"] = True
 del public["dates"], public["quietDays"]
@@ -245,6 +262,8 @@ for p in public["prs"]:
     if p["state"] == "open" and p["group"] == "oss":
         p.pop("why", None)
         if p["turn"] != "me": p["turn"] = "them"  # visitors see only "being fixed" or "with reviewers"
-if os.environ.get("GITHUB_ACTIONS"): save("data.js", public)  # the website
+if os.environ.get("GITHUB_ACTIONS"):  # the website
+    save("data.js", public)
+    (HERE / "card.svg").write_text(card())
 else: save("mine.js", data)  # this computer
 print(len(prs), "pull requests,", len(repos), "repos")

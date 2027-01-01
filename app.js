@@ -40,7 +40,7 @@ cards.forEach((c, i) => c.addEventListener("click", e => {
 }));
 // The story behind one fix. Each has its own address, such as #pull-1874, to share.
 const tell = p => {
-  $(".tale").innerHTML = `${logo(p)}<h2 id="story-title">${title(p.summary)}</h2><dl><dt>The problem</dt><dd>${esc(p.story.problem)}</dd><dt>What I changed</dt><dd>${esc(p.story.change)}</dd><dt>The review</dt><dd>${esc(p.story.review)}</dd></dl><div class="ends"><a class="solid" href="${esc(p.url)}">See it on GitHub</a><button>Copy link</button></div>`;
+  $(".tale").innerHTML = `${logo(p)}<h2 id="story-title">${title(p.summary)}</h2><ol class="dates">${[["Sent", p.opened], ["Merged", p.ended], p.shipped && [`Out in ${p.shipped.tag}`, p.shipped.on]].filter(Boolean).map(([w, t]) => `<li><b>${esc(w)}</b>${day(t)}</li>`).join("")}</ol><dl><dt>The problem</dt><dd>${esc(p.story.problem)}</dd><dt>What I changed</dt><dd>${esc(p.story.change)}</dd><dt>The review</dt><dd>${esc(p.story.review)}</dd></dl><div class="ends"><a class="solid" href="${esc(p.url)}">See it on GitHub</a><button>Copy link</button></div>`;
   $(".tale button").onclick = e => copy(e.currentTarget, `https://${D.me}.github.io/contributions/#pull-${p.n}`);
   history.replaceState(null, "", "#pull-" + p.n); $("#story").showModal();
 };
@@ -215,7 +215,16 @@ const placeList = Object.values(places).sort((a, b) => rank(b) - rank(a));
 $(".projects h2").textContent = `${placeList.length} projects`;
 $(".projects div").innerHTML = placeList.map(l => `<button>${logo(l[0])}<span><b>${esc(name(l[0]))}</b><small>${states(l)}</small></span></button>`).join("");
 const state = p => p.state === "open" ? note(p) : p.state === "merged" ? "Merged" : esc(p.because || "Closed");
-$$(".projects button").forEach((b, i) => b.onclick = () => openSheet(name(placeList[i][0]), placeList[i], b, state, p => day(p.ended || p.opened)));
+// Each project has its own address, such as #project-uproot, to send to that project's mentors.
+const slug = l => "#project-" + l[0].repo.split("/")[1].toLowerCase();
+const openProject = (l, from) => {
+  openSheet(name(l[0]), l, from, state, p => day(p.ended || p.opened));
+  const li = document.createElement("li"), b = document.createElement("button");
+  b.className = "copy share"; b.textContent = "Copy link to this list"; b.onclick = () => copy(b, `https://${D.me}.github.io/contributions/${slug(l)}`);
+  li.append(b); list.append(li); history.replaceState(null, "", slug(l));
+};
+sheet.addEventListener("close", () => { if (location.hash.startsWith("#project-")) history.replaceState(null, "", "#activity"); });
+$$(".projects button").forEach((b, i) => b.onclick = () => openProject(placeList[i], b));
 
 // One small label for squares and bars, on hover, focus or tap.
 const tip = $(".tip");
@@ -239,6 +248,16 @@ addEventListener("keydown", e => { if (e.key === "/" && !/INPUT/.test(e.target.t
 // The merged work as plain lines, for an application or a CV.
 $(".copy-list").onclick = e => copy(e.currentTarget, merged.map(p => `${name(p)}: ${p.summary || p.title}${p.shipped ? ` Released in ${p.shipped.tag}.` : ""} ${p.url}`).join("\n"));
 
+// One printed page for an application. It uses only what visitors can already see.
+const own = repos.filter(x => x.about);
+$("#paper").innerHTML = `<h1>Tirth</h1><p>Open-source work, ${new Date(D.fetched).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}<br>github.com/${esc(D.me)}<br>${esc(D.me)}.github.io/contributions</p>
+  <h2>Merged</h2><ul>${merged.map(p => `<li><b>${title(p.summary || p.title)}</b><br>${esc(name(p))} <a href="${esc(p.url)}">#${p.n}</a>${p.approvedBy ? `, approved by ${esc(p.approvedBy)}` : ""}, merged ${day(p.ended)}${p.shipped ? `, released in ${esc(p.shipped.tag)}` : ""}</li>`).join("")}</ul>
+  <h2>In review</h2><p>${open.slice().sort((a, b) => name(a).localeCompare(name(b))).map(p => `${esc(name(p))} <a href="${esc(p.url)}">#${p.n}</a>`).join(", ")}</p>
+  <h2>My projects</h2><ul>${own.map(x => `<li><b><a href="${esc(x.url)}">${esc(x.name)}</a></b>: ${esc(x.about)}${x.issues.done ? `. ${x.issues.done} of ${x.issues.done + x.issues.open} issues done` : ""}</li>`).join("")}</ul>`;
+$(".print").onclick = () => { const was = document.title; document.title = "Tirth, open-source work"; print(); document.title = was; };
+
+const asked = location.hash.startsWith("#project-") && placeList.findIndex(l => slug(l) === location.hash);
+if (asked !== false && asked >= 0) { show("activity"); openProject(placeList[asked], $(".projects")); }
 const shared = location.hash.startsWith("#pull-") && order.findIndex(p => "#pull-" + p.n === location.hash);
 if (shared !== false && shared >= 0) { go(shared, false); settle(); if (order[shared].story) tell(order[shared]); }
 if (["#open", "#dashboard", "#activity"].includes(location.hash)) show(location.hash.slice(1));

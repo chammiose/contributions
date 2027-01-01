@@ -143,7 +143,10 @@ i.own{background:var(--own)}i.oss{background:var(--oss)}i.team{background:var(--
 .projects b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .tip{--ink:#33201c;position:fixed;z-index:9;left:0;top:0;max-width:300px;padding:9px 14px;border-radius:14px;background:var(--ink);color:#fff2ea;font-size:14.5px;line-height:1.35;pointer-events:none;white-space:pre-line}
 .find{justify-self:start;display:flex;align-items:center;gap:8px}.find svg{width:18px;height:18px}
-.copy-list{height:48px;font-weight:600}
+.copy-list,.print{height:48px;font-weight:600}
+.copy.share{margin:8px 16px 12px}
+.dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.dates li{display:block;background:var(--tile);border-radius:18px;padding:9px 16px;font-size:14.5px;color:var(--soft)}.dates b{display:block;font-weight:600;color:var(--ink)}
+#paper{display:none}
 input{flex:1;min-width:0;font:600 21px/1.3 "Mona Sans",system-ui,sans-serif;letter-spacing:-.02em;color:inherit;background:none;border:0;outline:0;padding:8px 0}input:focus-visible{outline:0}input::placeholder{color:var(--soft);opacity:.75}input::-webkit-search-cancel-button{display:none}
 #search{margin-top:11dvh}#search ul:empty{display:none}.none{padding:12px 18px 18px;color:var(--soft)}
 dialog li{display:flex;align-items:center}dialog li a{flex:1;min-width:0}
@@ -163,7 +166,7 @@ noscript{padding:24px}
 @media (max-width:760px){
   header{padding:18px 18px 0}
   .pill{padding:9px 16px}
-  .steps{display:none}
+  .steps .round{display:none}.steps{gap:8px}
   .deck{gap:14px}
   .card{border-radius:38px;padding:26px;height:min(430px,54dvh)}
   .groups{flex-direction:column;align-items:center;gap:14px;padding:0 18px}
@@ -191,3 +194,9 @@ noscript{padding:24px}
 @media (max-height:740px) and (min-width:761px){.steps{display:none}header{padding-top:20px}nav{bottom:18px}#merged,#open{padding-bottom:88px}.card{height:300px;padding:24px}.card img{width:68px;height:68px;border-radius:20px}.groups button{width:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.glass{background:var(--sheet)}}
+@media print{
+  @page{size:A4;margin:17mm 18mm}
+  html,body{height:auto;overflow:visible;display:block;background:#fff!important;color:#111;font-size:10.5pt;line-height:1.45}
+  body>:not(#paper){display:none!important}#paper{display:block}
+  #paper h1{font-size:25pt;text-align:left;margin-bottom:5pt}#paper h2{font-size:13pt;margin:16pt 0 5pt}#paper li{margin-bottom:6pt;break-inside:avoid}#paper a{text-decoration:underline;text-underline-offset:2px}
+}
